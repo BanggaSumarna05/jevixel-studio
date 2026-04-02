@@ -1,101 +1,145 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import Hero from "../components/Hero";
+import PortfolioGrid from "../components/PortfolioGrid";
+import SectionReveal from "../components/SectionReveal";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="bg-background overflow-x-hidden">
+      {/* ═══ Hero Section ═══ */}
+      <Hero />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* ═══ Section 1: Classic Editorial Reveal ═══ */}
+      <section className="py-40 md:py-60 px-6 md:px-12 lg:px-20">
+        <div className="max-w-[1700px] mx-auto">
+          <SectionReveal>
+            <div className="flex flex-col items-center">
+              <span className="font-body text-[10px] tracking-ultra-wide uppercase text-warm-gray mb-12">
+                Wedding Photography
+              </span>
+              <h2 className="font-heading text-5xl md:text-7xl lg:text-8xl uppercase tracking-tighter leading-[0.85] text-center mb-20 max-w-5xl">
+                Jevixel Studio <br />
+                <span className="italic font-light lowercase text-4xl md:text-6xl lg:text-7xl">
+                  Photography & Videography
+                </span>
+              </h2>
+            </div>
+          </SectionReveal>
+
+          {/* Staggered Row 1: CLASSIC */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-20 items-center mt-20">
+            <div className="lg:col-span-7">
+              <SectionReveal direction="right">
+                <div className="relative aspect-[4/5] md:aspect-[3/4] overflow-hidden img-hover-zoom">
+                  <Image
+                    src="/images/hero2.jpg"
+                    alt="Classic Wedding Photography"
+                    fill
+                    className="object-cover"
+                    sizes="60vw"
+                  />
+                </div>
+              </SectionReveal>
+            </div>
+            <div className="lg:col-span-5 flex flex-col items-start lg:pl-12">
+              <SectionReveal delay={0.3}>
+                <h3 className="font-heading text-6xl md:text-8xl uppercase tracking-tighter mb-8 text-foreground/10">
+                  CLASSIC
+                </h3>
+                <p className="font-body text-sm md:text-base text-warm-gray leading-relaxed max-w-sm">
+                  Capturing timeless moments with a focus on elegance and natural light. Our classic approach ensures your memories remain as vivid as the day they were created.
+                </p>
+                <div className="w-12 h-[1px] bg-warm-beige mt-10" />
+              </SectionReveal>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* ═══ Section 2: TIMELESS (Inverted) ═══ */}
+      <section className="pb-40 md:pb-60 px-6 md:px-12 lg:px-20">
+        <div className="max-w-[1700px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-20 items-center">
+            <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col items-end lg:pr-12 text-right">
+              <SectionReveal delay={0.2} direction="right">
+                <h3 className="font-heading text-6xl md:text-8xl uppercase tracking-tighter mb-8 text-foreground/10">
+                  TIMELESS
+                </h3>
+                <p className="font-body text-sm md:text-base text-warm-gray leading-relaxed max-w-sm">
+                  Beyond trends. We create imagery that feels relevant today and remains a treasure for generations to come. Authentic, emotional, and soulful.
+                </p>
+                <div className="w-12 h-[1px] bg-warm-beige mt-10 ml-auto" />
+              </SectionReveal>
+            </div>
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <SectionReveal direction="left">
+                <div className="relative aspect-[4/5] md:aspect-[16/10] overflow-hidden img-hover-zoom">
+                  <Image
+                    src="/images/hero3.jpg"
+                    alt="Timeless Moments"
+                    fill
+                    className="object-cover"
+                    sizes="60vw"
+                  />
+                </div>
+              </SectionReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ Section 3: THE GRAND STORY ═══ */}
+      <section className="pb-40 md:pb-60 px-6 md:px-12 lg:px-20">
+        <div className="max-w-[1700px] mx-auto">
+          <SectionReveal>
+            <div className="text-center mb-24 flex flex-col items-center">
+              <h3 className="font-heading text-7xl md:text-9xl uppercase tracking-tighter text-foreground/5 leading-none">
+                THE GRAND STORY
+              </h3>
+              <div className="w-[1px] h-32 bg-warm-beige/30 mt-12" />
+            </div>
+          </SectionReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 mt-20">
+            <SectionReveal delay={0.2}>
+              <div className="relative aspect-[3/4] overflow-hidden img-hover-zoom">
+                <Image
+                  src="/images/portfolio/wedding/cover.jpg"
+                  alt="Wedding Story"
+                  fill
+                  className="object-cover"
+                  sizes="45vw"
+                />
+              </div>
+            </SectionReveal>
+            <SectionReveal delay={0.4}>
+              <div className="relative aspect-[3/4] overflow-hidden img-hover-zoom md:mt-40">
+                <Image
+                  src="/images/portfolio/prewedding/cover.jpg"
+                  alt="Pre-wedding Story"
+                  fill
+                  className="object-cover"
+                  sizes="45vw"
+                />
+              </div>
+            </SectionReveal>
+          </div>
+
+          <div className="mt-40 text-center">
+            <SectionReveal>
+              <Link
+                href="/portfolio"
+                className="inline-block font-body text-[11px] tracking-[0.4em] uppercase py-5 px-16 border border-foreground/10 hover:border-foreground hover:bg-foreground hover:text-white transition-all duration-700"
+              >
+                Explore More
+              </Link>
+            </SectionReveal>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
